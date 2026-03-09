@@ -40,6 +40,7 @@
 
 body {
     font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: 1.05rem;
     background-color: var(--bg-base);
     background-image:
         linear-gradient(rgba(18, 20, 18, 0.95), rgba(18, 20, 18, 0.95)),
