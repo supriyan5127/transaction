@@ -13,7 +13,7 @@ let currentUser = null;
 // Routing
 function navigate() {
     let hash = window.location.hash.substring(1) || 'login';
-    
+
     // Auth Guard
     if (!currentUser && hash !== 'login' && hash !== 'register') {
         window.location.hash = 'login';
@@ -80,7 +80,7 @@ document.getElementById('form-login').addEventListener('submit', async (e) => {
     e.preventDefault();
     const btn = e.target.querySelector('button');
     btn.disabled = true;
-    
+
     const payload = {
         username: document.getElementById('login-username').value,
         password: document.getElementById('login-password').value
@@ -108,7 +108,7 @@ document.getElementById('form-register').addEventListener('submit', async (e) =>
     e.preventDefault();
     const btn = e.target.querySelector('button');
     btn.disabled = true;
-    
+
     const payload = {
         username: document.getElementById('reg-username').value,
         email: document.getElementById('reg-email').value,
@@ -135,7 +135,7 @@ document.getElementById('form-register').addEventListener('submit', async (e) =>
 
 document.getElementById('logout-btn').addEventListener('click', async (e) => {
     e.preventDefault();
-    await fetch(API_URL + 'auth.php?action=logout', {method: 'POST'});
+    await fetch(API_URL + 'auth.php?action=logout', { method: 'POST' });
     currentUser = null;
     window.location.hash = 'login';
 });
@@ -145,7 +145,7 @@ async function loadDashboard() {
     // Get profile data for balance
     const resProfile = await fetch(API_URL + 'user.php?action=profile');
     const profile = await resProfile.json();
-    if(profile.status === 'success') {
+    if (profile.status === 'success') {
         document.getElementById('dash-greeting').textContent = `Welcome, ${profile.data.username}!`;
         document.getElementById('dash-balance').textContent = `Rs. ${parseFloat(profile.data.balance).toFixed(2)}`;
         document.getElementById('transfer-balance').textContent = `Rs. ${parseFloat(profile.data.balance).toFixed(2)}`;
@@ -154,7 +154,7 @@ async function loadDashboard() {
     // Get transactions
     const resTxn = await fetch(API_URL + 'user.php?action=transactions');
     const txns = await resTxn.json();
-    if(txns.status === 'success') {
+    if (txns.status === 'success') {
         const tbody = document.querySelector('#table-transactions tbody');
         tbody.innerHTML = '';
         if (txns.data.length === 0) {
@@ -202,7 +202,9 @@ document.getElementById('form-transfer').addEventListener('submit', async (e) =>
         });
         const data = await res.json();
         if (data.status === 'success') {
-            showAlert(data.message, 'success');
+            document.getElementById('modal-success-title').textContent = 'Transfer Successful';
+            document.getElementById('modal-success-msg').textContent = data.message;
+            document.getElementById('success-modal').style.display = 'flex';
             document.getElementById('form-transfer').reset();
             loadDashboard(); // Refresh background balance state
         } else {
@@ -218,11 +220,11 @@ document.getElementById('form-transfer').addEventListener('submit', async (e) =>
 document.getElementById('form-search').addEventListener('submit', async (e) => {
     e.preventDefault();
     const q = document.getElementById('search-query').value;
-    
+
     try {
         const res = await fetch(API_URL + `transfer.php?action=search&q=${encodeURIComponent(q)}`);
         const data = await res.json();
-        
+
         const container = document.getElementById('search-results-container');
         const list = document.getElementById('search-results-list');
         container.style.display = 'block';
@@ -283,7 +285,7 @@ async function viewPublicProfile(id) {
 async function loadProfile() {
     const res = await fetch(API_URL + 'user.php?action=profile');
     const data = await res.json();
-    if(data.status === 'success') {
+    if (data.status === 'success') {
         const p = data.data;
         document.getElementById('prof-username').value = p.username;
         document.getElementById('prof-email').value = p.email;
@@ -300,7 +302,7 @@ document.getElementById('form-profile').addEventListener('submit', async (e) => 
     const formData = new FormData();
     formData.append('email', document.getElementById('prof-email').value);
     formData.append('bio', document.getElementById('prof-bio').value);
-    
+
     const fileInput = document.getElementById('profile-image-input');
     if (fileInput.files[0]) {
         formData.append('profile_image', fileInput.files[0]);
@@ -312,7 +314,9 @@ document.getElementById('form-profile').addEventListener('submit', async (e) => 
         });
         const data = await res.json();
         if (data.status === 'success') {
-            showAlert('Profile updated successfully!', 'success');
+            document.getElementById('modal-success-title').textContent = 'Updated Successful';
+            document.getElementById('modal-success-msg').textContent = 'Your profile has been updated.';
+            document.getElementById('success-modal').style.display = 'flex';
             loadProfile(); // reload
         } else {
             showAlert(data.message);

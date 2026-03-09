@@ -1,11 +1,13 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Transaction Single Page App</title>
-    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/style.css?v=2.3">
 </head>
+
 <body>
     <!-- Navbar (Hidden on Auth pages) -->
     <nav class="navbar" id="main-nav" style="display: none;">
@@ -92,7 +94,8 @@
     <div id="view-transfer" class="container view" style="display: none;">
         <div class="card">
             <h2>Transfer Money</h2>
-            <p class="text-muted" style="margin-bottom:1.5rem;">Your current balance: <strong id="transfer-balance">Rs. 0.00</strong></p>
+            <p class="text-muted" style="margin-bottom:1.5rem;">Your current balance: <strong id="transfer-balance">Rs.
+                    0.00</strong></p>
             <form id="form-transfer">
                 <div class="form-group">
                     <label>Receiver (Username or User ID)</label>
@@ -116,12 +119,14 @@
         <div class="card">
             <h2>Search Users</h2>
             <form id="form-search" style="display:flex; gap:10px;">
-                <input type="text" id="search-query" placeholder="Enter username or User ID..." required style="flex-grow:1;">
+                <input type="text" id="search-query" placeholder="Enter username or User ID..." required
+                    style="flex-grow:1;">
                 <button type="submit" class="btn" style="width:auto;">Search</button>
             </form>
             <div id="search-results-container" style="margin-top:2rem; display:none;">
                 <h3 id="search-title">Results</h3>
-                <div id="search-results-list" style="margin-top:1rem; border:1px solid var(--border-color); border-radius:8px;">
+                <div id="search-results-list"
+                    style="margin-top:1rem; border:1px solid var(--border-color); border-radius:8px;">
                     <!-- Populated via JS -->
                 </div>
             </div>
@@ -174,6 +179,19 @@
         </div>
     </div>
 
-    <script src="js/app.js"></script>
+    <!-- Success Modal Popup -->
+    <div id="success-modal" class="modal-overlay" style="display: none;">
+        <div class="modal-content">
+            <div class="modal-success-icon">✓</div>
+            <h2 id="modal-success-title" style="font-size: 2rem;">Success!</h2>
+            <p id="modal-success-msg" style="color: var(--success); font-size: 1.25rem;">Action completed
+                successfully.</p>
+            <button class="btn btn-block"
+                onclick="document.getElementById('success-modal').style.display='none'">Close</button>
+        </div>
+    </div>
+
+    <script src="js/app.js?v=2.2"></script>
 </body>
+
 </html>

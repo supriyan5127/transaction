@@ -66,7 +66,7 @@ if ($action === 'update' && $_SERVER['REQUEST_METHOD'] === 'POST') {
         exit;
     }
 
-    $stmt = $pdo->prepare("SELECT id FROM users WHERE email = ? AND id != ?");
+    $stmt = $pdo->prepare("SELECT id FROM users WHERE LOWER(email) = LOWER(?) AND id != ?");
     $stmt->execute([$email, $user_id]);
     if ($stmt->fetch()) {
         echo json_encode(['status' => 'error', 'message' => 'Email already in use']);

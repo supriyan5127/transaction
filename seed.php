@@ -46,7 +46,7 @@ $seed_users = [
 $stmt = $pdo->prepare("INSERT INTO users (username, email, password, balance) VALUES (:username, :email, :password, 100.0)");
 
 foreach ($seed_users as $user) {
-    $check = $pdo->prepare("SELECT id FROM users WHERE username = ?");
+    $check = $pdo->prepare("SELECT id FROM users WHERE LOWER(username) = LOWER(?)");
     $check->execute([$user['username']]);
     if (!$check->fetch()) {
         try {

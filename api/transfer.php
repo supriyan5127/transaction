@@ -18,7 +18,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'GET' && $action === 'search') {
         exit;
     }
 
-    $stmt = $pdo->prepare("SELECT id, username, profile_image FROM users WHERE (username LIKE ? OR id = ?) AND id != ?");
+    $stmt = $pdo->prepare("SELECT id, username, profile_image FROM users WHERE (LOWER(username) LIKE LOWER(?) OR id = ?) AND id != ?");
     $stmt->execute(["%$search%", $search, $user_id]);
     $results = $stmt->fetchAll(PDO::FETCH_ASSOC);
     
@@ -44,7 +44,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && $action === 'send') {
     $stmt->execute([$user_id]);
     $sender = $stmt->fetch(PDO::FETCH_ASSOC);
 
-    $stmt_rec = $pdo->prepare("SELECT id, username FROM users WHERE id = ? OR username = ?");
+    $stmt_rec = $pdo->prepare("SELECT id, username FROM users WHERE id = ? OR LOWER(username) = LOWER(?)");
     $stmt_rec->execute([$receiver_identifier, $receiver_identifier]);
     $receiver = $stmt_rec->fetch(PDO::FETCH_ASSOC);
 
