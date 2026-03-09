@@ -22,6 +22,8 @@
 
     --border-color: #333d33;
     /* Very subtle borders */
+    --border-highlight: #4a5c3a;
+    /* Slightly lighter border for hover states */
 
     --success: #22c55e;
     /* Clean modern success green */
@@ -98,9 +100,16 @@ body {
     background-color: var(--bg-surface);
     padding: 2.5rem;
     border-radius: var(--radius);
-    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
     margin-top: 6rem;
     border: 1px solid var(--border-color);
+    transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+}
+
+.auth-box:hover {
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.6), 0 0 15px rgba(92, 112, 72, 0.1);
+    transform: translateY(-2px);
+    border-color: var(--border-highlight);
 }
 
 .auth-box h2 {
@@ -136,10 +145,17 @@ h3 {
     border-radius: var(--radius);
     margin-bottom: 2rem;
     text-align: center;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
-    border: 2px solid var(--border-color);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+    border: 1px solid var(--border-color);
     position: relative;
     overflow: hidden;
+    transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+}
+
+.balance-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.4), 0 0 20px rgba(92, 112, 72, 0.15);
+    border-color: var(--border-highlight);
 }
 
 /* Tactical pattern for balance card */
@@ -191,16 +207,23 @@ textarea {
     border-radius: 6px;
     font-family: inherit;
     font-size: 1rem;
-    transition: all 0.2s ease;
-    background-color: var(--bg-base);
+    transition: all 0.3s ease;
+    background-color: var(--bg-surface);
     color: var(--text-main);
+}
+
+input:hover,
+textarea:hover {
+    border-color: var(--border-highlight);
+    background-color: var(--bg-surface-hover);
 }
 
 input:focus,
 textarea:focus {
     outline: none;
-    border-color: var(--primary);
-    box-shadow: 0 0 0 3px rgba(92, 112, 72, 0.2);
+    border-color: var(--primary-bright);
+    box-shadow: 0 0 0 3px rgba(132, 162, 102, 0.15);
+    background-color: var(--bg-base);
 }
 
 .btn {
