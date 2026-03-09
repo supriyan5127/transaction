@@ -97,18 +97,18 @@ body {
 .auth-box {
     max-width: 400px;
     margin: 0 auto;
-    background-color: var(--bg-surface);
-    padding: 2.5rem;
     border-radius: var(--radius);
-    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.6);
+    background: linear-gradient(145deg, var(--bg-surface) 0%, #222922 100%);
     margin-top: 6rem;
     border: 1px solid var(--border-color);
+    border-top: 2px solid var(--primary-bright);
     transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
 }
 
 .auth-box:hover {
-    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.6), 0 0 15px rgba(92, 112, 72, 0.1);
-    transform: translateY(-2px);
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.7), 0 0 25px rgba(132, 162, 102, 0.25);
+    transform: translateY(-4px);
     border-color: var(--border-highlight);
 }
 
@@ -153,8 +153,8 @@ h3 {
 }
 
 .balance-card:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.4), 0 0 20px rgba(92, 112, 72, 0.15);
+    transform: translateY(-4px);
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.5), 0 0 30px rgba(132, 162, 102, 0.3);
     border-color: var(--border-highlight);
 }
 
@@ -249,7 +249,8 @@ textarea:focus {
 .btn:hover {
     background-color: var(--primary-hover);
     border-color: var(--primary-bright);
-    box-shadow: 0 0 15px rgba(132, 162, 102, 0.4);
+    box-shadow: 0 0 20px rgba(132, 162, 102, 0.6);
+    transform: translateY(-1px);
 }
 
 .btn:active {
